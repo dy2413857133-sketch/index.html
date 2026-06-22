@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>段继超 · 辅导员个人发展反馈报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{
+  width:100%;height:100%;
+  background:#080c12;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans SC',sans-serif;
+  overflow:hidden;
+}
+
+.h5-root{
+  width:100%;
+  max-width:420px;
+  height:100vh;
+  max-height:780px;
+  position:relative;
+  overflow:hidden;
+  background:#0d1117;
+}
+
+/* ── Pages ── */
+.page{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:3rem 2rem 5rem;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s ease, transform .6s cubic-bezier(.4,0,.2,1);
+  transform:translateX(60px);
+}
+.page.active{opacity:1;pointer-events:auto;transform:translateX(0);}
+.page.exit{opacity:0;transform:translateX(-60px);transition:opacity .4s ease,transform .5s cubic-bezier(.4,0,.2,1);}
+
+/* ── Page 0 · Envelope ── */
+#p0{background:radial-gradient(ellipse at 50% 40%, #141e30 0%, #0d1117 70%);}
+.envelope-wrap{margin-bottom:1.8rem;animation:floatUp 3s ease-in-out infinite;}
+@keyframes floatUp{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.p0-series{font-size:11px;color:#4b5563;letter-spacing:.18em;margin-bottom:1.2rem;text-align:center;}
+.p0-name{font-family:'Noto Serif SC',serif;font-size:36px;font-weight:700;color:#e8e0d0;letter-spacing:.12em;margin-bottom:.4rem;text-align:center;}
+.p0-sub{font-size:13px;color:#6b7280;letter-spacing:.1em;margin-bottom:.3rem;text-align:center;}
+.p0-date{font-size:12px;color:#374151;letter-spacing:.08em;margin-bottom:2.5rem;text-align:center;}
+.open-btn{
+  background:transparent;
+  border:1px solid #e8e0d050;
+  color:#e8e0d0;
+  font-family:'Noto Serif SC',serif;
+  font-size:15px;letter-spacing:.15em;
+  padding:14px 36px;border-radius:40px;
+  cursor:pointer;transition:all .3s;
+}
+.open-btn:hover,
+.open-btn:active{background:#e8e0d012;border-color:#e8e0d090;}
+
+/* ── Page 1 · Discovery ── */
+#p1{background:radial-gradient(ellipse at 30% 60%,#0f1f3a 0%,#0d1117 70%);}
+.pg-eyebrow{font-size:11px;color:#4b5563;letter-spacing:.18em;margin-bottom:.8rem;text-align:center;}
+.pg-title{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:600;color:#e8e0d0;text-align:center;margin-bottom:1.5rem;line-height:1.5;}
+.big-contrast{display:flex;align-items:center;gap:1.2rem;margin:0 0 1.2rem;justify-content:center;}
+.score-block{text-align:center;}
+.score-num{font-size:54px;font-weight:700;letter-spacing:-.02em;line-height:1;}
+.score-label{font-size:11px;color:#6b7280;margin-top:5px;letter-spacing:.08em;}
+.vs-arrow{font-size:26px;color:#374151;margin-top:-12px;}
+.gap-badge{background:#1e3a5f;color:#93c5fd;font-size:13px;border-radius:20px;padding:7px 18px;margin-bottom:1.5rem;letter-spacing:.05em;}
+.p1-desc{font-size:14px;color:#9ca3af;line-height:1.95;text-align:center;max-width:300px;}
+.p1-hl{color:#e8e0d0;font-weight:500;}
+
+/* ── Page 2 · Dimensions ── */
+#p2{background:radial-gradient(ellipse at 70% 30%,#0f1a2e 0%,#0d1117 70%);}
+.legend{display:flex;gap:1.2rem;justify-content:center;margin-bottom:.8rem;}
+.leg-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle;}
+.dim-grid{width:100%;display:flex;flex-direction:column;gap:12px;margin:.5rem 0 1rem;}
+.dim-row{display:flex;align-items:center;gap:10px;}
+.dim-name{font-size:13px;color:#9ca3af;min-width:64px;text-align:right;letter-spacing:.02em;}
+.dim-bar-bg{flex:1;height:6px;background:#1f2937;border-radius:3px;position:relative;overflow:hidden;}
+.dim-bar-self{position:absolute;top:0;left:0;height:6px;border-radius:3px;background:#2d3748;}
+.dim-bar-other{position:absolute;top:0;left:0;height:6px;border-radius:3px;background:#3b82f6;width:0;transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+.dim-score{font-size:12px;color:#60a5fa;min-width:30px;text-align:right;}
+.dim-note{font-size:12px;color:#4b5563;text-align:center;margin-top:.2rem;}
+
+/* ── Page 3 · Quotes ── */
+#p3{background:radial-gradient(ellipse at 50% 70%,#0e1f18 0%,#0d1117 70%);}
+.quote-card{
+  background:#0f1923;border:0.5px solid #1f2937;border-radius:12px;
+  padding:1.2rem 1.4rem;margin-bottom:.9rem;width:100%;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.quote-card.show{opacity:1;transform:translateY(0);}
+.quote-tag{font-size:11px;letter-spacing:.12em;margin-bottom:.6rem;}
+.quote-text{font-size:14px;color:#d1d5db;line-height:1.85;font-family:'Noto Serif SC',serif;}
+.quote-src{font-size:11px;color:#4b5563;margin-top:.6rem;text-align:right;}
+
+/* ── Page 4 · Strengths ── */
+#p4{background:radial-gradient(ellipse at 20% 50%,#170f2e 0%,#0d1117 70%);justify-content:flex-start;padding-top:3.5rem;}
+.str-list{width:100%;display:flex;flex-direction:column;gap:7px;margin:.8rem 0;}
+.str-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 13px;background:#0f1219;
+  border:0.5px solid #1a2030;border-radius:8px;
+  opacity:0;transform:translateX(22px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.str-item.show{opacity:1;transform:translateX(0);}
+.str-n{font-size:11px;color:#4b5563;min-width:16px;padding-top:2px;}
+.str-t{font-size:13px;color:#e5e7eb;line-height:1.65;}
+
+/* ── Page 5 · Path ── */
+#p5{background:radial-gradient(ellipse at 60% 40%,#0e1a0e 0%,#0d1117 70%);}
+.path-list{width:100%;margin:1rem 0;}
+.path-item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px 0;border-bottom:.5px solid #1a2030;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.path-item:last-child{border-bottom:none;}
+.path-item.show{opacity:1;transform:translateY(0);}
+.path-dot-col{display:flex;flex-direction:column;align-items:center;padding-top:4px;}
+.path-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.path-line{width:1px;flex:1;min-height:30px;background:#1f2937;margin-top:4px;}
+.path-phase{font-size:11px;letter-spacing:.04em;margin-bottom:4px;}
+.path-content{font-size:13px;color:#d1d5db;line-height:1.85;}
+
+/* ── Page 6 · Closing ── */
+#p6{background:radial-gradient(ellipse at 50% 40%,#141e30 0%,#0d1117 70%);}
+.closing-poem{
+  font-family:'Noto Serif SC',serif;
+  font-size:18px;color:#e8e0d0;
+  line-height:2.3;text-align:center;
+  margin:1rem 0 1.5rem;
+  opacity:0;transform:translateY(12px);
+  transition:opacity 1.2s ease,transform 1.2s ease;
+}
+.closing-poem.show{opacity:1;transform:translateY(0);}
+.closing-sig{
+  font-size:13px;color:#6b7280;
+  line-height:1.9;text-align:center;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .8s ease .8s,transform .8s ease .8s;
+}
+.closing-sig.show{opacity:1;transform:translateY(0);}
+.closing-final{color:#c9bfa8;font-size:14px;letter-spacing:.06em;display:block;margin-top:.6rem;}
+.restart-btn{
+  margin-top:1.8rem;
+  background:transparent;border:.5px solid #374151;
+  color:#6b7280;font-size:12px;letter-spacing:.12em;
+  padding:9px 26px;border-radius:20px;cursor:pointer;
+  transition:all .3s;font-family:'Noto Sans SC',sans-serif;
+  opacity:0;transition:opacity .8s ease 1.4s,background .3s,color .3s;
+}
+.restart-btn.show{opacity:1;}
+.restart-btn:hover{background:#1f2937;color:#e5e7eb;}
+
+/* ── Navigation ── */
+.nav-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:14px 20px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(0deg,#0d1117f0 0%,#0d111700 100%);
+}
+.nav-btn{
+  background:transparent;border:.5px solid #2d3748;
+  color:#9ca3af;font-size:13px;padding:9px 20px;border-radius:20px;
+  cursor:pointer;transition:all .3s;font-family:'Noto Sans SC',sans-serif;
+  letter-spacing:.06em;
+}
+.nav-btn:hover,
+.nav-btn:active{background:#1f2937;color:#e5e7eb;}
+.nav-btn:disabled{opacity:0;pointer-events:none;}
+.page-dots{display:flex;gap:6px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:#2d3748;transition:background .3s,transform .3s,width .3s;}
+.dot.on{background:#3b82f6;transform:scale(1.3);}
+
+/* swipe hint */
+.swipe-hint{
+  position:absolute;bottom:72px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:#374151;letter-spacing:.1em;
+  animation:fadeHint 3s ease 1.5s forwards;
+  opacity:0;white-space:nowrap;
+}
+@keyframes fadeHint{0%{opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+</style>
+</head>
+<body>
+<div class="h5-root" id="root">
+
+  <!-- Page 0 -->
+  <div class="page active" id="p0">
+    <div class="envelope-wrap">
+      <svg width="100" height="78" viewBox="0 0 100 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="16" width="96" height="60" rx="7" fill="#131b27" stroke="#2d3748" stroke-width="1"/>
+        <path d="M2 22L50 50L98 22" stroke="#3b82f6" stroke-width="1.2" fill="none"/>
+        <path d="M2 76L36 48M98 76L64 48" stroke="#2d3748" stroke-width="1"/>
+        <rect x="33" y="2" width="34" height="20" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width=".8"/>
+        <text x="50" y="15" text-anchor="middle" font-size="9" fill="#93c5fd" font-family="sans-serif" letter-spacing="1">360°</text>
+      </svg>
+    </div>
+    <div class="p0-series">辅导员队伍建设研究课题组</div>
+    <div class="p0-name">段继超</div>
+    <div class="p0-sub">辅导员个人发展反馈报告</div>
+    <div class="p0-date">2025年6月 · 基于360度全景评估（N=20）</div>
+    <button class="open-btn" onclick="goTo(1)">拆开这封信 →</button>
+  </div>
+
+  <!-- Page 1 -->
+  <div class="page" id="p1">
+    <div class="pg-eyebrow">我们发现了一件有意思的事</div>
+    <div class="big-contrast">
+      <div class="score-block">
+        <div class="score-num" style="color:#6b7280">4.59</div>
+        <div class="score-label">你眼中的自己</div>
+      </div>
+      <div class="vs-arrow">→</div>
+      <div class="score-block">
+        <div class="score-num" style="color:#60a5fa">6.07</div>
+        <div class="score-label">别人眼中的你</div>
+      </div>
+    </div>
+    <div class="gap-badge">整整相差 1.48 分</div>
+    <div class="p1-desc">
+      在 27 个评估维度中，有<span class="p1-hl"> 25 个维度</span>——<br>
+      别人对你的评价都<span class="p1-hl">高于</span>你的自我评价。<br><br>
+      你不是「做不到」——<br>
+      你是<span class="p1-hl">「没意识到自己已经做到了」</span>
+    </div>
+    <div class="swipe-hint">← 左右滑动翻页 →</div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="p2">
+    <div class="pg-eyebrow">五大能力维度对比</div>
+    <div class="pg-title" style="font-family:'Noto Serif SC',serif;font-size:20px;font-weight:600;color:#e8e0d0;text-align:center;margin-bottom:1rem;">别人看到了什么</div>
+    <div class="legend">
+      <div><span class="leg-dot" style="background:#2d3748"></span><span style="font-size:12px;color:#6b7280">自评</span></div>
+      <div><span class="leg-dot" style="background:#3b82f6"></span><span style="font-size:12px;color:#6b7280">他评</span></div>
+    </div>
+    <div class="dim-grid" id="dimGrid">
+      <div class="dim-row"><span class="dim-name">情感关系</span><div class="dim-bar-bg"><div class="dim-bar-self" style="width:57%"></div><div class="dim-bar-other" data-w="90%"></div></div><span class="dim-score">6.33</span></div>
+      <div class="dim-row"><span class="dim-name">职业操守</span><div class="dim-bar-bg"><div class="dim-bar-self" style="width:71%"></div><div class="dim-bar-other" data-w="94%"></div></div><span class="dim-score">6.57</span></div>
+      <div class="dim-row"><span class="dim-name">专业胜任</span><div class="dim-bar-bg"><div class="dim-bar-self" style="width:71%"></div><div class="dim-bar-other" data-w="94%"></div></div><span class="dim-score">6.57</span></div>
+      <div class="dim-row"><span class="dim-name">政治素养</span><div class="dim-bar-bg"><div class="dim-bar-self" style="width:71%"></div><div class="dim-bar-other" data-w="90%"></div></div><span class="dim-score">6.33</span></div>
+      <div class="dim-row"><span class="dim-name">动机认同</span><div class="dim-bar-bg"><div class="dim-bar-self" style="width:63%"></div><div class="dim-bar-other" data-w="77%"></div></div><span class="dim-score">5.40</span></div>
+    </div>
+    <div class="dim-note">认知差距最大：情感关系层，差距 2.33 分</div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="p3">
+    <div class="pg-eyebrow">来自学生与领导的原话</div>
+    <div class="pg-title" style="font-family:'Noto Serif SC',serif;font-size:20px;font-weight:600;color:#e8e0d0;text-align:center;margin-bottom:1.2rem;">他们这样说你</div>
+    <div style="width:100%">
+      <div class="quote-card" id="q1">
+        <div class="quote-tag" style="color:#34d399">职业操守</div>
+        <div class="quote-text">「当着辅导员、学生、家长的面打电话，每一通都拿张白纸写下一步要做什么。」</div>
+        <div class="quote-src">—— 领导</div>
+      </div>
+      <div class="quote-card" id="q2">
+        <div class="quote-tag" style="color:#60a5fa">应急处突</div>
+        <div class="quote-text">「学生半夜失联，最短时间判断、调监控、汇报，一套非常完整的操作流程。」</div>
+        <div class="quote-src">—— 领导</div>
+      </div>
+      <div class="quote-card" id="q3">
+        <div class="quote-tag" style="color:#f59e0b">情感关系</div>
+        <div class="quote-text">「老师主动帮我联系课程老师，注意到了我的经济困难，为我提供了勤工助学岗位。」</div>
+        <div class="quote-src">—— 学生</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="p4">
+    <div class="pg-eyebrow">十大核心优势</div>
+    <div class="pg-title" style="font-family:'Noto Serif SC',serif;font-size:20px;font-weight:600;color:#e8e0d0;text-align:center;margin-bottom:.5rem;">这是别人眼中的你</div>
+    <div class="str-list" id="strList">
+      <div class="str-item"><span class="str-n">01</span><span class="str-t">应急处突中的冷静本能——混乱中掏出白纸写步骤，这是天赋</span></div>
+      <div class="str-item"><span class="str-n">02</span><span class="str-t">不声张的深度陪伴——学生毕业半年了还在帮</span></div>
+      <div class="str-item"><span class="str-n">03</span><span class="str-t">让同事变好的赋能者——整个团队流程因你更清晰</span></div>
+      <div class="str-item"><span class="str-n">04</span><span class="str-t">学生眼中的公平守护者——让他们相信规则为人服务</span></div>
+      <div class="str-item"><span class="str-n">05</span><span class="str-t">被严重低估的共情力——学生感受到「被真正看见」</span></div>
+      <div class="str-item"><span class="str-n">06</span><span class="str-t">政治敏感度——在无声处听惊雷，先一步觉察风险</span></div>
+      <div class="str-item"><span class="str-n">07</span><span class="str-t">利他的纯粹性——不期待情感回报，因而最真实</span></div>
+      <div class="str-item"><span class="str-n">08</span><span class="str-t">自我认知的准确性——判断方向对，只是对自己打低了</span></div>
+    </div>
+  </div>
+
+  <!-- Page 5 -->
+  <div class="page" id="p5">
+    <div class="pg-eyebrow">三阶成长路径</div>
+    <div class="pg-title" style="font-family:'Noto Serif SC',serif;font-size:20px;font-weight:600;color:#e8e0d0;text-align:center;margin-bottom:.5rem;">接下来可以这样走</div>
+    <div class="path-list" id="pathList">
+      <div class="path-item">
+        <div class="path-dot-col"><div class="path-dot" style="background:#3b82f6"></div><div class="path-line"></div></div>
+        <div><div class="path-phase" style="color:#60a5fa">近期 3–6 个月</div><div class="path-content">重构自我认知——每两周记录「被看见的时刻」，收到认可时说「谢谢，我会继续努力」而非「没什么」</div></div>
+      </div>
+      <div class="path-item">
+        <div class="path-dot-col"><div class="path-dot" style="background:#10b981"></div><div class="path-line"></div></div>
+        <div><div class="path-phase" style="color:#34d399">中期 6–12 个月</div><div class="path-content">日常场景沟通升温——非危机情境下多一句「你最近怎么样」，不为解决问题，只为建立情感联结</div></div>
+      </div>
+      <div class="path-item">
+        <div class="path-dot-col"><div class="path-dot" style="background:#f59e0b"></div><div class="path-line"></div></div>
+        <div><div class="path-phase" style="color:#f59e0b">长期 1 年以上</div><div class="path-content">从管理者到引导者——关注学生个性化需求，让学生自主生长而非被驱动</div></div>
+      </div>
+      <div class="path-item">
+        <div class="path-dot-col"><div class="path-dot" style="background:#a78bfa"></div></div>
+        <div><div class="path-phase" style="color:#a78bfa">持续进行</div><div class="path-content">建立自我关怀机制——每天留 30 分钟恢复时间，照顾好自己是专业责任的一部分</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 6 -->
+  <div class="page" id="p6">
+    <div class="pg-eyebrow">写在最后</div>
+    <div class="closing-poem" id="poem">
+      你不是只在「付出」<br>
+      你是在「创造」<br><br>
+      创造秩序，创造信任<br>
+      创造那些学生多年后<br>
+      回想起大学时光时<br>
+      心里涌起的温暖
+    </div>
+    <div class="closing-sig" id="closingSig">
+      段老师，在那些又一次怀疑自己的时刻<br>
+      请翻开这份报告<br>
+      <span class="closing-final">原来，在别人眼中，我是这样的。</span>
+    </div>
+    <button class="restart-btn" id="restartBtn" onclick="goTo(0)">↩ 从头再读一遍</button>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav-bar" id="navBar" style="display:none">
+    <button class="nav-btn" id="prevBtn" onclick="prev()" disabled>← 上一页</button>
+    <div class="page-dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn" onclick="next()">下一页 →</button>
+  </div>
+
+</div>
+
+<script>
+const TOTAL = 7;
+let cur = 0;
+const pages = Array.from(document.querySelectorAll('.page'));
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const dotsEl = document.getElementById('dots');
+const navBar = document.getElementById('navBar');
+
+for(let i=1;i<TOTAL;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===1?' on':'');
+  dotsEl.appendChild(d);
+}
+
+function updateDots(n){
+  dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===n-1));
+}
+
+function resetPage(n){
+  if(n===2){
+    document.querySelectorAll('#p2 .dim-bar-other').forEach(b=>b.style.width='0');
+  }
+  if(n===3){
+    ['q1','q2','q3'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  }
+  if(n===4){
+    document.querySelectorAll('#p4 .str-item').forEach(el=>el.classList.remove('show'));
+  }
+  if(n===5){
+    document.querySelectorAll('#p5 .path-item').forEach(el=>el.classList.remove('show'));
+  }
+  if(n===6){
+    document.getElementById('poem').classList.remove('show');
+    document.getElementById('closingSig').classList.remove('show');
+    document.getElementById('restartBtn').classList.remove('show');
+  }
+}
+
+function onEnter(n){
+  if(n===2){
+    setTimeout(()=>{
+      document.querySelectorAll('#p2 .dim-bar-other').forEach(b=>{b.style.width=b.dataset.w;});
+    },250);
+  }
+  if(n===3){
+    ['q1','q2','q3'].forEach((id,i)=>{
+      setTimeout(()=>document.getElementById(id).classList.add('show'),200+i*220);
+    });
+  }
+  if(n===4){
+    document.querySelectorAll('#p4 .str-item').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('show'),100+i*85);
+    });
+  }
+  if(n===5){
+    document.querySelectorAll('#p5 .path-item').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('show'),200+i*190);
+    });
+  }
+  if(n===6){
+    setTimeout(()=>document.getElementById('poem').classList.add('show'),300);
+    setTimeout(()=>document.getElementById('closingSig').classList.add('show'),600);
+    setTimeout(()=>document.getElementById('restartBtn').classList.add('show'),1000);
+  }
+}
+
+function goTo(n){
+  if(n===cur)return;
+  const prev_=cur;
+  pages[prev_].classList.add('exit');
+  setTimeout(()=>pages[prev_].classList.remove('exit','active'),600);
+  pages[prev_].classList.remove('active');
+  resetPage(prev_);
+  cur=n;
+  pages[cur].classList.add('active');
+  prevBtn.disabled=(n<=1);
+  nextBtn.disabled=(n>=TOTAL-1);
+  navBar.style.display=n===0?'none':'flex';
+  updateDots(n);
+  onEnter(n);
+}
+
+function next(){if(cur<TOTAL-1)goTo(cur+1);}
+function prev(){if(cur>1)goTo(cur-1);}
+
+// Touch swipe
+let tx=0;
+const root=document.getElementById('root');
+root.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+root.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50){
+    if(dx<0)next();
+    else prev();
+  }
+},{passive:true});
+</script>
+</body>
+</html>
